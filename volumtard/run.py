@@ -10,6 +10,7 @@ import sqlite3
 import time
 
 from . import feed
+from . import monitor
 from .features import atr14, bar, indicators
 from .model import TRAIN_SECONDS, allow_plan, fit
 from .paper import Paper
@@ -288,6 +289,14 @@ def writer_lock(path):
 
 
 def run(mode, venue, path, capital="500", duration=None):
+    if mode == "monitor-status":
+        return monitor.read_status(path,venue)
+    if mode == "monitor-stop":
+        return monitor.stop(path,venue)
+    if mode == "monitor":
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with writer_lock(path):
+            return asyncio.run(monitor.monitor(venue,path,capital,duration))
     if mode == "demo":
         return demo(capital)
     if mode in ("collect","paper"):
@@ -325,7 +334,8 @@ def account_status(path, venue):
 
 def main():
     parser = argparse.ArgumentParser(description="Volumtard BTC/USDT paper trading")
-    parser.add_argument("mode",choices=["demo","collect","paper","status","replay"])
+    parser.add_argument("mode",choices=["demo","collect","paper","status","replay",
+                                        "monitor","monitor-status","monitor-stop"])
     parser.add_argument("--venue",choices=sorted(feed.STREAM),default="th")
     parser.add_argument("--db",type=Path)
     parser.add_argument("--capital",type=dec,default=dec(500))
@@ -343,7 +353,7 @@ def main():
         return
     except (OSError,ValueError,sqlite3.Error) as exc:
         parser.exit(1,f"Error: {exc}\n")
-    print(json.dumps(result,default=str,indent=2))
+    print(json.dumps(result,default=str,indent=2,ensure_ascii=False))
 
 
 if __name__ == "__main__":
