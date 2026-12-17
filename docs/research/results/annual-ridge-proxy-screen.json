@@ -1,0 +1,11 @@
+{
+  "venue": "binance_global_spot",
+  "test": "daily_walk_forward_forecasts_only",
+  "training_target": "1s last trade proxy",
+  "start_utc": "2026-03-18T00:00:00+00:00",
+  "end_exclusive_utc": "2026-12-17T00:00:00+00:00",
+  "forecasts": 39455,
+  "forecast_above_0_30_percent": 0,
+  "peak_forecast": 0.0018172730346332924,
+  "threshold": 0.003
+}

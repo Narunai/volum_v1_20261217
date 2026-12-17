@@ -1,0 +1,15 @@
+﻿utc_date,method,plans,plans_without_fill,buy_fills,partial_buy_fills,closed_plans,realized_net_usdt,ending_equity_usdt,held_btc,usable_rounds,forecasts,forecasts_above_cost,peak_forecast
+2026-01-01,original_volume_screen,5,5,0,0,0,0,500.000000000,0,107,0,0,
+2026-02-01,original_volume_screen,2,1,1,0,1,-0.23041556850081,499.76958443149919,0.00000,106,0,0,
+2026-03-01,original_volume_screen,0,0,0,0,0,0,500.000000000,0,53,0,0,
+2026-04-01,original_volume_screen,2,1,2,1,1,0.02386474798224,500.02386474798224,0.00000,107,0,0,
+2026-05-01,original_volume_screen,4,4,0,0,0,0,500.000000000,0,106,0,0,
+2026-06-01,original_volume_screen,4,4,0,0,0,0,500.000000000,0,69,0,0,
+2026-07-01,original_volume_screen,6,3,8,5,3,0.34121736353925,500.34121736353925,0.00000,106,0,0,
+2026-08-01,original_volume_screen,0,0,0,0,0,0,500.000000000,0,12,0,0,
+2026-09-01,original_volume_screen,1,1,0,0,0,0,500.0000000,0,106,0,0,
+2026-10-01,original_volume_screen,6,5,1,0,1,-0.08507115530958,499.91492884469042,0.00000,106,0,0,
+2026-11-01,all_eligible_rounds,85,83,3,1,2,0.02063509449309,500.02063509449309,0.00000,97,0,0,
+2026-11-01,ridge_trade_price_proxy,0,0,0,0,0,0,500.0000000,0,97,97,0,0.00015930934986303004
+2026-11-01,original_volume_screen,5,5,0,0,0,0,500.0000000,0,97,0,0,
+2026-12-01,original_volume_screen,2,2,0,0,0,0,500.000000000,0,95,0,0,

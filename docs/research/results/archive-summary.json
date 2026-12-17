@@ -1,0 +1,202 @@
+{
+  "symbol": "BTCUSDT",
+  "market_type": "spot",
+  "utc_start": "2025-12-17",
+  "utc_end_exclusive": "2026-12-17",
+  "binance_global": {
+    "archives_verified": 42,
+    "continuous_one_second_bars": 31536000,
+    "archives": [
+      {
+        "filename": "BTCUSDT-1s-2025-12-17.zip",
+        "sha256": "831efb852a9ae2056e2acca928f3122de0fc5848bbeab60c99ef28d1be5ffad4"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-18.zip",
+        "sha256": "2d35f4bce2a148d5899246ded40c2c19abd1896bf1384164dd2321f6d55e4a81"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-19.zip",
+        "sha256": "cb1e2a52dde16bc6b64c719eea99272239f8f6dbe0b9415db39104c0c9cf6990"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-20.zip",
+        "sha256": "8903dab4ba782bffb3e500ffdb59ba6b6400a11a43f7cf7a7ee1fd716bbad542"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-21.zip",
+        "sha256": "a4c511cbe406ee9244a1c8fedbc493283a774bf27ee8ba5a7c8a5d9574f0178c"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-22.zip",
+        "sha256": "ab573ad3ad1fe5b2bea7177f1cb76c2ed4b095442c17da04f14c01f6594c9fa9"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-23.zip",
+        "sha256": "afb289908c3823c188318a235b3ae8b796beb23ecd2701d9122fb619ff010a87"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-24.zip",
+        "sha256": "2cb13d1066d170f7773906729dd1a042395ada2a7486ce5c7ae97e88cfb08ee0"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-25.zip",
+        "sha256": "c78ad47877e405ea83609d3bb03641d7ef1f6e0813cd388cba294bf70cf10f83"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-26.zip",
+        "sha256": "d1ae34086fc148c2614cb64c6c4c73be67ad37e66293e2fd057b850affe87d2c"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-27.zip",
+        "sha256": "cf7fc169242bbb61a117c83a632e3c44a9bc3c921b65a900af119573f6efd130"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-28.zip",
+        "sha256": "8ccf7ab692f63eb2733c831e924c14c510215144837ba891f455365b36ecc266"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-29.zip",
+        "sha256": "441e5d62e24d4f867367db589788284b0ebbae5d579e240f807ff35a47175999"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-30.zip",
+        "sha256": "313c90da46aedf99a6b1ff51319693456cca483c153962fe8b8051925b92fba4"
+      },
+      {
+        "filename": "BTCUSDT-1s-2025-12-31.zip",
+        "sha256": "b37441cff7e651c5795a713bec064912aad06b646d1aee2da9a73f3eb645ed73"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-01.zip",
+        "sha256": "3b9c0de1d9583384a57b5205ff847a42921551ddea24a241c3b60cb8496632dc"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-02.zip",
+        "sha256": "7d944ee73e9392f145f01b59613d7359a22ffa084a8c88f4ecd9ce4d9487d325"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-03.zip",
+        "sha256": "a19ec5db6ca3dada6ac918d0b219c05102625324235c811972867eac32bd08cc"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-04.zip",
+        "sha256": "6eb17c1e9497554adb582825f7b832eb69dc467f8ba06ee5fab4c2a3eee7a008"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-05.zip",
+        "sha256": "cffa02cd0da6027a720641bf73190b8c989d75ecd4f50e46cbe71c13f7204c08"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-06.zip",
+        "sha256": "c078d73c1f3ef476fde5cfba87cde6a8490d59baa515bb2292a4e8cde404f594"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-07.zip",
+        "sha256": "ef9ed3197a51703e99f827df7476c8c370d5a5ac5d109bb467e2046c74386900"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-08.zip",
+        "sha256": "b2bcf50e5f8c692dfea238c93068251a8dfab1262ead187d9a3a8f7b1216403f"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-09.zip",
+        "sha256": "36287a5070f2245c57118d08e37f675b5da383e325b565e460564da3e242b4f1"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-10.zip",
+        "sha256": "aef1cad0dd4572016098fd082e33cf9434ca6f6f1006d0eacc1462afcc707839"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-11.zip",
+        "sha256": "c5477192f578fccf85efb77c475fe9867c40bb40d5b3fe55ca961f3c31f4e06d"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-01.zip",
+        "sha256": "a972e213122d8eafbfff999572d07c5698418181b422b4257ff1933bb08d96f5"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-02.zip",
+        "sha256": "ade451c73d5766c25695c4b1527ba0ec576b1502fb2baf64db3a302579cb0550"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-03.zip",
+        "sha256": "9e73feac2b4e9f4c3c896824c6fe00ebce49d9751b329400c77abeaeaa853a38"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-04.zip",
+        "sha256": "d57426bdd2d111f0230f3d8188b0c44b40ad82c1dfe2b9633458844c924d9ddd"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-05.zip",
+        "sha256": "8e6a884380f1e5cce90ae6e6ebeb79fb25108015e456b8f200c7b28d47cc2919"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-06.zip",
+        "sha256": "f4475ef666c88f2cdf322ac452209793b8bdc12d57afa0f1ca683213a8a0fc35"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-07.zip",
+        "sha256": "3806354b8eb3ed9a53cc3def963d5c8d472f42daaa2b0d732d6ae901429baa00"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-08.zip",
+        "sha256": "7509a372b1b7fd725d22694ddb1310f97b29a107dd33af37065af49250432523"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-09.zip",
+        "sha256": "a1099ad087bc6fe3e6dc027a707fbb69b5aa5d2b6a5fdb322513400b201efbeb"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-10.zip",
+        "sha256": "e70cf0ccee90035b49ac4aa275a7d798230426da7cdd06e6615f40dcf7ec8f4f"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-11.zip",
+        "sha256": "dcf264d046261f091f38d5f6a66e8325010347a13922eca2205c51166938caac"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-12.zip",
+        "sha256": "b96097f0505380a711c3a7cc1cf3319f30eb29cd969e9d0e08c59e95c520ecb6"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-13.zip",
+        "sha256": "860d9ac3f6f5e399cdd269dbdfd805b1b43bba4c3a3ef66bd44e84738fcb547b"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-14.zip",
+        "sha256": "0e6f314cb089b21ca98a40bd38fda125615a5fd260d29b6f3fd1ba4fc6195b82"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-15.zip",
+        "sha256": "ddd241f00718573585cdaa6d57c1909f92133412fc37cab025e7178835b1b71b"
+      },
+      {
+        "filename": "BTCUSDT-1s-2026-12-16.zip",
+        "sha256": "54181b697719b132041a42105b153a73ca10ab0b4bf0afefd5887f65c9ca6519"
+      }
+    ]
+  },
+  "binance_th": {
+    "continuous_one_minute_bars": 525600,
+    "five_minute_trade_samples": 13,
+    "aggregate_trades_in_samples": 50300
+  },
+  "tardis_binance_global": {
+    "sample_days_utc": [
+      "2026-01-01",
+      "2026-02-01",
+      "2026-03-01",
+      "2026-04-01",
+      "2026-05-01",
+      "2026-06-01",
+      "2026-07-01",
+      "2026-08-01",
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01",
+      "2026-12-01"
+    ],
+    "trades_and_quotes_files": 24
+  }
+}
