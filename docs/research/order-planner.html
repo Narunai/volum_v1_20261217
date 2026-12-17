@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volumtard • จำลองแผนแบ่งไม้</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#16302d;font:16px/1.6 system-ui,"Leelawadee UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:28px 18px}header{background:#123d38;color:white;padding:24px;border-radius:18px}small{color:#a4efd7;letter-spacing:1px}h1{font-size:clamp(23px,4vw,32px);margin:8px 0}p{margin:6px 0}section{padding:20px;background:white;border:1px solid #dce6e2;border-radius:16px;margin:16px 0}h2{font-size:19px;margin:0 0 10px}
+.grid,.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}label{font-size:14px;display:block}input,select{display:block;width:100%;font:inherit;font-size:16px;border:1px solid #afc7c3;padding:9px;border-radius:8px;background:#fbfdfc;color:inherit}button{cursor:pointer;border:0;color:#00604c;background:#ddf5ed;border-radius:8px;padding:7px 14px;font:inherit;font-size:14px;float:right}
+.cards div{border-radius:12px;background:#e1ede9;padding:12px;font-size:14px}strong{display:block;font-size:21px}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #dce6e2}th{font-size:14px;color:#44605b}th:first-child,td:first-child{text-align:left}td.loss{color:#b23e27}td.profit{color:#00745b}.scroll{overflow:auto}.note,summary{font-size:14px;color:#48615d}summary{cursor:pointer;margin:14px 0 6px}#msg{font-weight:600;margin:14px 0}details .grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:780px){.grid,.cards,details .grid{grid-template-columns:repeat(2,1fr)}section,header{padding:14px}main{padding:14px 10px}strong{font-size:18px}}
+</style>
+<main>
+<header><small>VOLUMTARD &nbsp; / &nbsp; BTC · USDT &nbsp; / &nbsp; SIMULATION</small><h1>วางไม้ล่วงหน้าตามเงินทุน</h1>
+<p>ทุก 10 นาทีทบทวนระดับราคา ระหว่างรอบอาจซื้อได้บางไม้หรือไม่มีรายการเลย</p></header>
+<section><form id="settings"><button type="reset">คืนค่าเริ่มต้น</button><h2>สมมติฐาน</h2>
+<div class="grid">
+<label>ทุนพอร์ต (USDT)<input id="capital" type="number" value="500" min="0" max="1000000" step="any" required></label>
+<label>ราคา BTC สมมติ<input id="price" type="number" value="100000" min="1" max="10000000" step="any" required></label>
+<label>ระยะห่างไม้ (%)<input id="gap" type="number" value="0.30" min=".3" max="20" step="any" required></label>
+<label>ต้นทุนรวมไปกลับ (%)<input id="cost" type="number" value=".25" min="0" max="10" step="any" required></label>
+</div>
+<details><summary>ขนาดคำสั่งสมมติและจำนวนไม้ที่ใช้ไป</summary><div class="grid">
+<label>ขั้นต่ำตลาด (USDT)<input id="minval" type="number" min="0" step="any" value="5" required></label>
+<label>ขั้นปริมาณ BTC<input id="step" type="number" min=".00000001" max="1" step="any" value=".00001" required></label>
+<label>ไม้ที่จับคู่แล้ววันนี้<select id="used"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+</div></details>
+</form><p class="note">สมมติว่ามีเงินพร้อมใช้ทั้งพอร์ต ไม่มีสถานะค้าง พอร์ตอยู่ที่จุดสูงสุดและเท่ากับต้นวัน ผ่านตัวกรองโมเดลแล้ว ราคาขยับทีละ 0.01 USDT</p></section>
+<div id="results" aria-live="polite">
+<div class="cards"><div>งบซื้อรวม<strong id="budget"></strong></div><div>งบเสี่ยงทั้งชุด<strong id="risk"></strong></div><div>จำนวนไม้รอซื้อ<strong id="count"></strong></div><div>จุดหยุดร่วม<strong id="stop"></strong></div></div>
+<p id="msg"></p>
+<div id="tables"><section><h2>คำสั่งรอซื้อ</h2><div class="scroll"><table><thead><tr><th>ไม้</th><th>ราคา Limit</th><th>จำนวน BTC</th><th>มูลค่า USDT</th></tr></thead><tbody id="orders"></tbody></table></div></section>
+<section><h2>ถ้าราคาลงมาจับคู่ตามลำดับ</h2><div class="scroll"><table><thead><tr><th>ซื้อได้</th><th>ซื้อรวม</th><th>ขาดทุนที่จุดหยุด</th><th>เป้ากำไรสุทธิ</th><th>ราคาเป้าขาย</th></tr></thead><tbody id="outcomes"></tbody></table></div>
+<p class="note">หน่วย USDT ตัวอย่างคิดเฉพาะไม้ที่เต็มตามลำดับ เมื่อจับคู่บางส่วนต้องคำนวณใหม่จากยอดจริง</p></section></div>
+</div>
+<p class="note">งบซื้อ 10% สูงสุด 50 USDT งบเสี่ยง 0.2% สูงสุด 1 USDT ต่อชุด ขั้นต่ำต่อไม้ 15 USDT หรือตามตลาดหากสูงกว่า จำกัด 3 ไม้ต่อวัน จุดหยุดห่างราคาอ้างอิง 5 ช่วง เป้ากำไรสุทธิ 1.5 เท่าของขาดทุนที่คำนวณได้หลังหักต้นทุน</p>
+<p class="note">เครื่องคำนวณออฟไลน์ ไม่มีการเชื่อมบัญชีหรือส่งคำสั่ง ราคาและตัวกรองเป็นตัวอย่าง ผลจริงอาจขาดทุนเกินงบหรือปิดก่อนถึงเป้า</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), read=id=>Number(el(id).value);
+const fmt=(x,d=2)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function render(){
+  const E=read('capital'),P=read('price'),d=read('gap')/100,c=read('cost')/100,
+        step=read('step'),minval=read('minval'),used=read('used');
+  const A=Math.min(.1*E,50),R=Math.min(.002*E,1),M=Math.max(15,minval);
+  const down=v=>Math.floor(v*100+1e-8)/100;
+  const S=down(P*(1-5*d));
+  const valid=el('settings').checkValidity();
+  let prices=[],q=0;
+  if(valid && d<=.01 && S>0) for(let n=Math.min(3-used,Math.floor(A/M));n>=1;n--){
+    const levels=Array.from({length:n},(_,i)=>down(P*(1-(i+1)*d)));
+    const sum=levels.reduce((v,p)=>v+p,0),loss=sum*(1+c)-n*S;
+    if(new Set(levels).size!==n || levels[n-1]<=S || levels[0]>=P) continue;
+    const amount=Math.floor(Math.min(A/sum,R/loss)/step+1e-9)*step;
+    if(amount<=0 || amount*levels[n-1]<M-1e-10 || amount*S<minval-1e-10 ||
+       amount*sum>A+1e-10 || amount*loss>R+1e-10)continue;
+    prices=levels;q=amount;break;
+  }
+  const n=prices.length;
+  el('budget').textContent=valid?fmt(A):'—';
+  el('risk').textContent=valid?fmt(R,3):'—';
+  el('count').textContent=n+' ไม้';
+  el('stop').textContent=n?fmt(S):'—';
+  el('tables').hidden=!n;
+  let value=0;
+  el('orders').innerHTML=prices.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+fmt(p)+'</td><td>'+fmt(q,8)+'</td><td>'+fmt(q*p,4)+'</td></tr>').join('');
+  el('outcomes').innerHTML='<tr><td>0 ไม้</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>'+prices.map((p,i)=>{
+    value+=p*q;
+    const Q=q*(i+1),L=value*(1+c)-S*Q,G=1.5*L;
+    const tp=Math.ceil((value*(1+c)+G)/Q*100-1e-7)/100;
+    return '<tr><td>'+(i+1)+' ไม้</td><td>'+fmt(value,4)+'</td><td class="loss">−'+fmt(L,5)+'</td><td class="profit">+'+fmt(G,5)+'</td><td>'+fmt(tp)+'</td></tr>';
+  }).join('');
+  el('msg').textContent=!valid?'ตรวจค่าที่กรอก ระยะห่างขั้นต่ำ 0.30%':d>.01?'รอ · ระยะห่างเกิน 1%':used>=3?'รอ · ใช้ครบ 3 ไม้ของวันแล้ว':!n?'รอ · ไม่มีขนาดไม้ที่ผ่านวงเงินและขั้นต่ำ':'หากจับคู่ครบ จะใช้ '+fmt(value,4)+' USDT ก่อนค่าธรรมเนียม';
+}
+el('settings').addEventListener('input',render);
+el('settings').addEventListener('reset',()=>setTimeout(render,0));
+el('settings').addEventListener('submit',e=>e.preventDefault());
+render();
+</script></html>
